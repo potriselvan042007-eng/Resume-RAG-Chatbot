@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SchemeAI - Government Scheme Predictor</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fc;
+    color: #17233b;
+}
+
+header {
+    background: #14264b;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #58c6ff;
+}
+
+header select {
+    padding: 9px;
+    border-radius: 6px;
+}
+
+.hero {
+    padding: 55px 7%;
+    background: linear-gradient(120deg,#172c57,#3479d8);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #d9e7ff;
+    line-height: 1.7;
+}
+
+.container {
+    padding: 30px 7%;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    margin-top: -10px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #0000000c;
+}
+
+.stat-card h2 {
+    color: #2867d7;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    margin: 35px 0 20px;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #0000000c;
+}
+
+.card h2 {
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce3ee;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+}
+
+input:focus, select:focus {
+    border-color: #3678e5;
+}
+
+button {
+    background: #2867d7;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #174da9;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.result {
+    margin-top: 20px;
+}
+
+.scheme {
+    background: #f4f8ff;
+    border-left: 4px solid #2872e6;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 7px;
+}
+
+.scheme h3 {
+    color: #245bb4;
+    margin-bottom: 8px;
+}
+
+.scheme p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 7px;
+}
+
+.scheme a {
+    color: #2466cb;
+    font-size: 13px;
+}
+
+.chat-box {
+    height: 260px;
+    overflow-y: auto;
+    background: #f6f8fc;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.message {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    line-height: 1.6;
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+.bot {
+    background: #e4edff;
+}
+
+.user {
+    background: #dff6e9;
+    text-align: right;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+}
+
+.directory {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.directory .scheme {
+    background: white;
+    border: 1px solid #e2e9f3;
+}
+
+footer {
+    text-align: center;
+    background: #14264b;
+    color: white;
+    padding: 25px;
+    margin-top: 40px;
+    font-size: 13px;
+}
+
+@media(max-width:800px) {
+    .main-grid, .stats, .directory {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    header {
+        padding: 18px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .chat-input {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Scheme<span>AI</span></div>
+
+    <select id="language">
+        <option value="en">English</option>
+        <option value="ta">தமிழ்</option>
+    </select>
+</header>
+
+<section class="hero">
+    <h1 id="heroTitle">Government Scheme Prediction System</h1>
+    <p id="heroDescription">
+        Discover government welfare schemes based on your profile.
+        Explore Tamil Nadu and Central Government benefits using AI.
+    </p>
+</section>
+
+<div class="container">
+
+    <div class="stats">
+        <div class="stat-card">
+            <h2>09+</h2>
+            <p>Government Scheme Records</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>02</h2>
+            <p>Government Regions</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>AI + RAG</h2>
+            <p>Recommendation Technology</p>
+        </div>
+    </div>
+
+    <h2 class="section-title">Check Your Scheme Eligibility</h2>
+
+    <div class="main-grid">
+
+        <div class="card">
+            <h2>Personal Information</h2>
+
+            <form id="schemeForm">
+
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="name"
+                    placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" id="age"
+                    min="1" max="120" placeholder="Enter age" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select id="gender">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>State</label>
+                    <select id="state">
+                        <option>Tamil Nadu</option>
+                        <option>Kerala</option>
+                        <option>Karnataka</option>
+                        <option>Andhra Pradesh</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Annual Family Income</label>
+                    <select id="income">
+                        <option value="1">Below ₹1 Lakh</option>
+                        <option value="2">₹1 - ₹2.5 Lakhs</option>
+                        <option value="3">₹2.5 - ₹5 Lakhs</option>
+                        <option value="4">₹5 - ₹8 Lakhs</option>
+                        <option value="5">Above ₹8 Lakhs</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Occupation</label>
+                    <select id="occupation">
+                        <option>Student</option>
+                        <option>Farmer</option>
+                        <option>Private Employee</option>
+                        <option>Government Employee</option>
+                        <option>Self Employed</option>
+                        <option>Unemployed</option>
+                        <option>Homemaker</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Education</label>
+                    <select id="education">
+                        <option>School</option>
+                        <option>Diploma</option>
+                        <option>Undergraduate</option>
+                        <option>Postgraduate</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Predict Government Schemes
+                </button>
+
+            </form>
+
+            <div class="result" id="result"></div>
+        </div>
+
+        <div class="card">
+            <h2>AI Scheme Assistant</h2>
+
+            <div class="chat-box" id="chatBox">
+                <div class="message bot">
+                    Hello! Welcome to SchemeAI.
+
+                    வணக்கம்! அரசு திட்டங்களைப் பற்றி
+                    நான் உங்களுக்கு உதவ முடியும்.
+
+                    Ask me about government schemes!
+                </div>
+            </div>
+
+            <div class="chat-input">
+                <input type="text" id="chatInput"
+                placeholder="Ask about government schemes...">
+
+                <button onclick="sendMessage()">Send</button>
+            </div>
+
+            <p style="margin-top:12px;color:#777;font-size:12px">
+                AI demo interface. Connect a backend and Groq API
+                for real RAG-powered answers.
+            </p>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Government Scheme Directory</h2>
+
+    <input type="text" id="search"
+    placeholder="Search government schemes..."
+    oninput="searchSchemes()"
+    style="margin-bottom:20px">
+
+    <div class="directory" id="directory"></div>
+
+</div>
+
+<footer>
+    <p>© 2026 SchemeAI | Government Scheme Prediction Project</p>
+    <p style="margin-top:8px">Powered by AI and RAG Technology</p>
+</footer>
+
+<script>
+
+const schemes = [
+{
+name:"PM-KISAN",
+category:"Agriculture",
+region:"Central Government",
+description:"Income support for eligible landholding farmer families.",
+occupation:"Farmer",
+url:"https://pmkisan.gov.in/"
+},
+{
+name:"Pudhumai Penn",
+category:"Education",
+region:"Tamil Nadu",
+description:"Higher education support for eligible girl students.",
+occupation:"Student",
+gender:"Female",
+url:"https://www.tn.gov.in/"
+},
+{
+name:"Tamil Pudhalvan",
+category:"Education",
+region:"Tamil Nadu",
+description:"Educational assistance for eligible male students.",
+occupation:"Student",
+gender:"Male",
+url:"https://www.tn.gov.in/"
+},
+{
+name:"Ayushman Bharat PM-JAY",
+category:"Healthcare",
+region:"Central Government",
+description:"Health assurance for eligible beneficiary families.",
+occupation:"All",
+url:"https://pmjay.gov.in/"
+},
+{
+name:"PM Vishwakarma",
+category:"Self Employment",
+region:"Central Government",
+description:"Support for eligible traditional artisans and craftspeople.",
+occupation:"Self Employed",
+url:"https://pmvishwakarma.gov.in/"
+},
+{
+name:"PM Ujjwala Yojana",
+category:"Women Welfare",
+region:"Central Government",
+description:"LPG connection support for eligible women from poor households.",
+gender:"Female",
+url:"https://www.pmuy.gov.in/"
+},
+{
+name:"Kalaignar Magalir Urimai Thogai",
+category:"Women Welfare",
+region:"Tamil Nadu",
+description:"Financial assistance for eligible women heads of households.",
+gender:"Female",
+url:"https://www.tn.gov.in/"
+},
+{
+name:"PM Awas Yojana",
+category:"Housing",
+region:"Central Government",
+description:"Housing assistance for eligible families.",
+occupation:"All",
+url:"https://pmay-urban.gov.in/"
+},
+{
+name:"Tamil Nadu Scholarships",
+category:"Education",
+region:"Tamil Nadu",
+description:"Various educational scholarship programmes for eligible students.",
+occupation:"Student",
+url:"https://www.tn.gov.in/"
+}
+];
+
+function renderSchemes(data) {
+    const directory = document.getElementById("directory");
+
+    directory.innerHTML = "";
+
+    data.forEach(s => {
+        directory.innerHTML += `
+        <div class="scheme">
+            <h3>${s.name}</h3>
+            <p><b>Category:</b> ${s.category}</p>
+            <p><b>Region:</b> ${s.region}</p>
+            <p>${s.description}</p>
+            <a href="${s.url}" target="_blank"
+            rel="noopener noreferrer">Official Website ↗</a>
+        </div>`;
+    });
+}
+
+function searchSchemes() {
+    const query = document.getElementById("search")
+        .value.toLowerCase();
+
+    const filtered = schemes.filter(s =>
+        (s.name + s.category + s.region + s.description)
+        .toLowerCase().includes(query)
+    );
+
+    renderSchemes(filtered);
+}
+
+document.getElementById("schemeForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const age = Number(document.getElementById("age").value);
+    const gender = document.getElementById("gender").value;
+    const state = document.getElementById("state").value;
+    const occupation = document.getElementById("occupation").value;
+
+    const results = schemes.filter(s => {
+
+        const occupationMatch =
+            !s.occupation ||
+            s.occupation === "All" ||
+            s.occupation === occupation;
+
+        const genderMatch =
+            !s.gender || s.gender === gender;
+
+        const regionMatch =
+            s.region === "Central Government" ||
+            state === "Tamil Nadu";
+
+        return occupationMatch && genderMatch && regionMatch;
+    });
+
+    const resultDiv = document.getElementById("result");
+
+    resultDiv.innerHTML = `
+        <h3>Potential Scheme Matches</h3>
+        <p>Profile age: ${age}</p>
+        <p>Location: ${state}</p>
+        <p>Occupation: ${occupation}</p>
+        <p style="margin-top:10px">
+        ${results.length} schemes match your basic profile filters.
+        </p>
+    `;
+
+    results.forEach(s => {
+        resultDiv.innerHTML += `
+        <div class="scheme">
+            <h3>${s.name}</h3>
+            <p>${s.description}</p>
+            <a href="${s.url}" target="_blank"
+            rel="noopener noreferrer">Check Official Details ↗</a>
+        </div>`;
+    });
+
+    resultDiv.scrollIntoView({
+        behavior:"smooth",
+        block:"nearest"
+    });
+});
+
+function sendMessage() {
+
+    const input = document.getElementById("chatInput");
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    const chat = document.getElementById("chatBox");
+
+    const userMessage = document.createElement("div");
+    userMessage.className = "message user";
+    userMessage.textContent = message;
+    chat.appendChild(userMessage);
+
+    const botMessage = document.createElement("div");
+    botMessage.className = "message bot";
+
+    botMessage.textContent =
+        "This is the frontend demo chatbot. To receive real AI answers, connect the Groq API and RAG backend. Please explore the government scheme directory for verified source links.";
+
+    chat.appendChild(botMessage);
+
+    input.value = "";
+    chat.scrollTop = chat.scrollHeight;
+}
+
+document.getElementById("language")
+.addEventListener("change", function() {
+
+    const tamil = this.value === "ta";
+
+    document.getElementById("heroTitle").textContent =
+        tamil
+        ? "அரசு திட்ட கணிப்பு அமைப்பு"
+        : "Government Scheme Prediction System";
+
+    document.getElementById("heroDescription").textContent =
+        tamil
+        ? "உங்கள் சுயவிவரத்தின் அடிப்படையில் அரசு நலத்திட்டங்களைக் கண்டறியுங்கள்."
+        : "Discover government welfare schemes based on your profile. Explore Tamil Nadu and Central Government benefits using AI.";
+});
+
+renderSchemes(schemes);
+
+</script>
+
+</body>
+</html>
